@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BFHL — Tree Hierarchy Analyzer</title>
+  <meta name="description" content="Analyze directed graph edges, detect cycles, build hierarchies, and visualize tree structures." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ─── Toast ─────────────────────────────────────────────────────────── -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <!-- ─── Hero / Header ─────────────────────────────────────────────────── -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Graph Engine</div>
+      <h1>Tree Hierarchy Analyzer</h1>
+      <p class="hero-sub">Enter directed edges, discover trees &amp; cycles instantly.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ─── Input Card ────────────────────────────────────────────────── -->
+    <section class="card input-card" id="input-section">
+      <h2>
+        <span class="card-icon">⬡</span>
+        Input Edges
+      </h2>
+      <p class="hint">Comma-separated, e.g. <code>A-&gt;B, B-&gt;C, A-&gt;C</code></p>
+      <textarea id="edge-input" rows="4" placeholder="A->B, B->C, C->D, A->D" spellcheck="false"></textarea>
+      <button id="submit-btn" class="btn-primary">
+        <span class="btn-label">Analyze</span>
+        <span class="btn-spinner" hidden></span>
+      </button>
+    </section>
+
+    <!-- ─── Results (hidden until response) ───────────────────────────── -->
+    <div id="results" class="results" hidden>
+
+      <!-- Summary Bar -->
+      <section class="stat-bar" id="summary-bar">
+        <div class="stat" id="stat-trees">
+          <span class="stat-value">—</span>
+          <span class="stat-label">Trees</span>
+        </div>
+        <div class="stat" id="stat-cycles">
+          <span class="stat-value">—</span>
+          <span class="stat-label">Cycles</span>
+        </div>
+        <div class="stat" id="stat-largest">
+          <span class="stat-value">—</span>
+          <span class="stat-label">Largest Root</span>
+        </div>
+      </section>
+
+      <!-- User Info -->
+      <section class="card meta-card" id="user-info">
+        <h2><span class="card-icon">◈</span> Response Info</h2>
+        <div class="meta-grid" id="meta-grid"></div>
+      </section>
+
+      <!-- Hierarchies -->
+      <section class="card" id="hierarchies-section">
+        <h2><span class="card-icon">⌬</span> Hierarchies</h2>
+        <div id="hierarchies-container"></div>
+      </section>
+
+      <!-- Invalid & Duplicate Badges -->
+      <section class="badge-row" id="badge-row">
+        <div class="card badge-card" id="invalid-card">
+          <h3>Invalid Entries</h3>
+          <div class="badge-list" id="invalid-list"></div>
+        </div>
+        <div class="card badge-card" id="duplicate-card">
+          <h3>Duplicate Edges</h3>
+          <div class="badge-list" id="duplicate-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>BFHL &mdash; Built with Node.js &amp; Express</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
